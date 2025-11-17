@@ -88,7 +88,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     if (bmi < 35.0) {
       return 'Obese I';
     }
-    if (bmi < 30.0) {
+    if (bmi < 40.0) {
       return 'Obese II';
     }
     return 'Obese III';
