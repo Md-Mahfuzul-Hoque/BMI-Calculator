@@ -124,7 +124,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
 
     if(weightKg == null || weightKg <= 0){
       ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Please enter a Valid weight ')
+           SnackBar(content: Text('Please enter a Valid weight ')
           )
       );
       return;
@@ -158,7 +158,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
 
     if( m == null){
       ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Please enter a valid height (> 0)')
+           SnackBar(content: Text('Please enter a valid height (> 0)')
           )
       );
       return;
@@ -179,11 +179,11 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     bool isDarkMode = currentTheme.value == ThemeMode.dark;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      padding:  EdgeInsets.symmetric(vertical: 8.0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          const Text('Dark Mode',
+           Text('Dark Mode',
               style: TextStyle(
                   fontSize: 16
               )
@@ -205,12 +205,12 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Select Weight Type'),
-        const SizedBox(
+         Text('Select Weight Type'),
+         SizedBox(
             height: 5
         ),
         SegmentedButton<WeightType>(
-            segments: const [
+            segments:  [
               ButtonSegment<WeightType>(
                   label: Text('KG'),
                   value: WeightType.kg
@@ -228,11 +228,11 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
               });
             }
         ),
-        const SizedBox(
+         SizedBox(
             height: 8
         ),
-        const Text('Weight Input'),
-        const SizedBox(
+         Text('Weight Input'),
+         SizedBox(
             height: 5
         ),
         AppInputField(
@@ -248,12 +248,12 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(' Select Height Type'),
-        const SizedBox(
+         Text(' Select Height Type'),
+         SizedBox(
             height: 5
         ),
         SegmentedButton<HeightType>(
-            segments: const [
+            segments:  [
               ButtonSegment<HeightType>(
                   label: Text('M'),
                   value: HeightType.m
@@ -278,11 +278,11 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
               });
             }
         ),
-        const SizedBox(
+         SizedBox(
             height: 10
         ),
-        const Text('Height Input'),
-        const SizedBox(
+         Text('Height Input'),
+         SizedBox(
             height: 5
         ),
         if(heightType == HeightType.m)
@@ -307,7 +307,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                 controller: _feetHeightController,
               ),
               ),
-              const SizedBox(
+               SizedBox(
                   width: 8
               ),
               Expanded(child:
@@ -325,7 +325,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
 
   Widget _buildResultCard() {
     if (category == null) {
-      return const SizedBox.shrink();
+      return  SizedBox.shrink();
     }
 
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
@@ -337,9 +337,9 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
         borderRadius: BorderRadius.circular(15.0),
         side: BorderSide(color: _resultColor, width: 2),
       ),
-      margin: const EdgeInsets.symmetric(vertical: 20),
+      margin:  EdgeInsets.symmetric(vertical: 20),
       child: Padding(
-        padding: const EdgeInsets.all(20.0),
+        padding:  EdgeInsets.all(20.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -353,7 +353,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                 color: isDarkMode ? Colors.red : Theme.of(context).textTheme.bodyLarge?.color,
               ),
             ),
-            const SizedBox(
+             SizedBox(
                 height: 5
             ),
             Text(
@@ -365,21 +365,21 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                 color: _resultColor,
               ),
             ),
-            const SizedBox(
+             SizedBox(
                 height: 15
             ),
             Chip(
               backgroundColor: _resultColor,
               label: Text(
                 'Category: $category',
-                style: const TextStyle(
+                style:  TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                   color: Colors.white,
                 ),
               ),
-              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-              avatar: const Icon(Icons.check_circle_outline, color: Colors.white),
+              padding:  EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+              avatar:  Icon(Icons.check_circle_outline, color: Colors.white),
             ),
           ],
         ),
@@ -392,11 +392,11 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     final isLandscape = MediaQuery.of(context).orientation == Orientation.landscape;
     final screenWidth = MediaQuery.of(context).size.width;
 
-    const double maxContentWidth = 700;
+     double maxContentWidth = 700;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Center(
+        title:  Center(
             child:
             Text('BMI Calculator',
               style: TextStyle(
@@ -411,7 +411,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
       Center(
         child: Container(
           width: screenWidth > maxContentWidth ? maxContentWidth : screenWidth,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding:  EdgeInsets.symmetric(horizontal: 16),
           child: ListView(
             children: [
               _buildThemeSelector(),
@@ -421,7 +421,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Expanded(child: _buildWeightInput(context)),
-                    const SizedBox(
+                     SizedBox(
                         width: 20
                     ),
                     Expanded(child: _buildHeightInput(context)),
@@ -431,7 +431,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                 Column(
                   children: [
                     _buildWeightInput(context),
-                    const SizedBox(
+                     SizedBox(
                         height: 10
                     ),
                     _buildHeightInput(context),
@@ -439,17 +439,17 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
 
                 ),
 
-              const SizedBox
+               SizedBox
                 (height: 20
               ),
               ElevatedButton(
                 onPressed: _calculate,
-                child: const Text('Calculate BMI'),
+                child:  Text('Calculate BMI'),
               ),
 
               _buildResultCard(),
 
-              const SizedBox(
+               SizedBox(
                   height: 20
               ),
             ],
